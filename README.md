@@ -1,30 +1,40 @@
 # AI Repository Assistant 🤖
 
-An AI-powered repository assistant built with Python and Claude. The goal of this project is to explore and understand AI agent development by progressively implementing LLM integration, tool calling, memory, code analysis, and agent orchestration.
+An AI-powered repository assistant built using Python and Google's Gemini API.
 
-Rather than relying on agent frameworks from the beginning, this project starts with the fundamentals and gradually builds towards a functional AI agent.
+This project is a hands-on journey into AI agent development. It starts with basic LLM integration and progressively evolves into an intelligent assistant capable of understanding software repositories, analysing code, using tools, managing memory, and performing developer-related tasks.
+
+The focus is not just on building an AI application, but on understanding how AI agents work internally.
 
 ## 🎯 Project Objective
 
-Build an AI assistant that can understand a software repository, analyse source code, identify potential issues, inspect test coverage, and provide actionable recommendations.
+Build an AI assistant that can:
 
-The primary objective is to understand how AI agents work internally, including how they interact with LLMs, make decisions, invoke tools, and manage context.
+- Understand software repository structures.
+- Read and analyse source code.
+- Identify potential bugs and code quality issues.
+- Inspect existing test cases.
+- Suggest improvements and refactoring opportunities.
+- Generate meaningful code review reports.
+
+The project follows an incremental learning approach, implementing core AI concepts before introducing specialised agent frameworks.
 
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Backend and agent implementation |
-| Claude (Anthropic) | Large Language Model |
-| Anthropic Python SDK | LLM API integration |
+| Python 3.12+ | Application development |
+| Google Gemini | Large Language Model |
+| Google Gen AI SDK | Gemini API integration |
+| python-dotenv | Environment variable management |
 | Git / GitHub | Version control |
 | VS Code / Cursor | Development environment |
 
-Additional technologies such as LangGraph, vector databases, and embeddings will be explored as the project evolves.
+Future technologies will be introduced as the project evolves.
 
-## 🏗️ Project Architecture
+## 🏗️ Planned Architecture
 
-The planned architecture will progressively evolve into:
+The application will gradually evolve into the following architecture:
 
 ```text
 AI Repository Assistant
@@ -37,7 +47,7 @@ AI Repository Assistant
 │   └── Memory
 │
 ├── LLM Integration
-│   └── Claude API
+│   └── Gemini Client
 │
 ├── Tools
 │   ├── File Reader
@@ -51,22 +61,23 @@ AI Repository Assistant
 
 ## 🚀 Development Roadmap
 
-This project follows an incremental development approach. Each phase introduces a new AI concept and builds upon the previous implementation.
+The project follows a continuous improvement approach. Each phase introduces new concepts and builds upon the previous implementation.
 
 ### Phase 1: LLM Fundamentals
 
 **Status: In Progress**
 
 - [x] Set up Python project and virtual environment.
-- [x] Integrate Claude using the Anthropic Python SDK.
-- [x] Send prompts to Claude and receive responses.
-- [x] Configure API gateway compatibility.
-- [ ] Accept dynamic user input from the terminal.
+- [x] Integrate Gemini using Google's Gen AI Python SDK.
+- [x] Configure Gemini API key using environment variables.
+- [x] Send prompts to Gemini and receive responses.
+- [x] Configure environment variable loading using `python-dotenv`.
+- [ ] Accept dynamic user input through the terminal.
 - [ ] Implement continuous interaction until the user exits.
 - [ ] Track input and output token consumption.
-- [ ] Understand conversation history and context management.
+- [ ] Implement conversation history and context management.
 
-**Concepts:** LLM, API integration, prompts, tokens, request/response handling.
+**Concepts:** LLMs, API integration, prompts, tokens, environment configuration, request/response handling.
 
 ### Phase 2: Building the First AI Agent
 
@@ -80,7 +91,7 @@ This project follows an incremental development approach. Each phase introduces 
 - [ ] Implement the agent execution loop.
 - [ ] Allow the agent to decide which tools to invoke.
 
-**Concepts:** System prompts, tool calling, function execution, agent loop, decision-making.
+**Concepts:** System prompts, tool calling, function execution, agent loops, decision-making.
 
 ### Phase 3: Repository Understanding
 
@@ -129,47 +140,49 @@ This project follows an incremental development approach. Each phase introduces 
 - [ ] Explore multi-agent collaboration.
 - [ ] Implement agent planning and task delegation.
 - [ ] Introduce execution guardrails.
-- [ ] Explore LangGraph and compare framework-based orchestration with the custom implementation.
+- [ ] Explore LangGraph and compare framework-based orchestration with custom implementation.
 - [ ] Add automated testing and evaluation.
 
 **Concepts:** Multi-agent systems, orchestration, planning, guardrails, evaluation.
 
-## 📁 Initial Project Structure
+### Phase 7: LLM Provider Comparison
+
+**Status: Planned**
+
+- [ ] Introduce a provider-independent LLM interface.
+- [ ] Explore Claude integration alongside Gemini.
+- [ ] Compare tool-calling implementations.
+- [ ] Compare response quality and token consumption.
+- [ ] Explore model selection strategies.
+
+**Concepts:** LLM abstraction, provider integration, model evaluation, cost optimisation.
+
+## 📁 Project Structure
+
+Initial project structure:
 
 ```text
 ai-repository-assistant/
 │
-├── agents/
-│   └── code_reviewer.md
-│
-├── tools/
-│   ├── file_reader.py
-│   ├── code_search.py
-│   └── test_finder.py
-│
-├── agent/
-│   ├── executor.py
-│   ├── planner.py
-│   └── memory.py
-│
-├── llm/
-│   └── client.py
-│
 ├── main.py
-├── config.py
-├── requirements.txt
+├── .env
 ├── .gitignore
-└── README.md
+├── requirements.txt
+├── README.md
+└── .venv/
 ```
 
-The structure will evolve as new capabilities are introduced.
+The structure will evolve as the application grows.
+
+Future modules will separate LLM integration, agent execution, tools, and memory management.
 
 ## ⚙️ Getting Started
 
 ### Prerequisites
 
 - Python 3.12+
-- Access to Claude through an Anthropic API-compatible endpoint.
+- Google account with Gemini API access.
+- Gemini API key from Google AI Studio.
 - Git
 
 ### 1. Clone the repository
@@ -189,22 +202,18 @@ source .venv/bin/activate
 ### 3. Install dependencies
 
 ```bash
-python3 -m pip install anthropic
+python3 -m pip install google-genai python-dotenv
 ```
 
 ### 4. Configure environment variables
 
-Configure your API credentials and endpoint in your local environment:
+Create a `.env` file in the project root:
 
-```bash
-export ANTHROPIC_BASE_URL="your-api-endpoint"
-export ANTHROPIC_AUTH_TOKEN="your-api-token"
-export ANTHROPIC_MODEL="your-model-name"
+```env
+GEMINI_API_KEY=your-gemini-api-key
 ```
 
-Use the appropriate API gateway configuration if your provider requires custom headers.
-
-Never commit API tokens or other credentials to GitHub.
+Never commit API keys or other sensitive credentials to GitHub.
 
 ### 5. Run the application
 
@@ -214,7 +223,7 @@ python3 main.py
 
 ## 📚 Key Learning Areas
 
-This project aims to build practical understanding of:
+This project aims to develop practical understanding of:
 
 - Large Language Models (LLMs)
 - Prompt engineering and system instructions
@@ -239,10 +248,12 @@ The project follows a learning-first, incremental development approach:
 5. Refactor and improve the implementation.
 6. Introduce frameworks only after understanding the fundamentals.
 
-The objective is not just to build an AI-powered application, but to understand the engineering principles behind reliable and maintainable AI agents.
+The goal is to build a practical AI application while developing a strong understanding of the engineering principles behind reliable and maintainable AI agents.
 
 ---
 
 **Project Status:** Under Active Development 🚧
 
-**Current Focus:** LLM integration and understanding the fundamentals of AI agent development.
+**Current Phase:** LLM Fundamentals
+
+**Current LLM Provider:** Google Gemini

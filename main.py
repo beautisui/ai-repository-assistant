@@ -1,27 +1,16 @@
-import anthropic
-import os
-from anthropic import omit
+from dotenv import load_dotenv
+from google import genai
 
-# Create Claude client
-# The gateway at ANTHROPIC_BASE_URL rejects the anthropic-version header, so omit it.
-client = anthropic.Anthropic(
-    base_url=os.environ["ANTHROPIC_BASE_URL"],
-    auth_token=os.environ["ANTHROPIC_AUTH_TOKEN"],
-    default_headers={"anthropic-version": omit},
+# Load GEMINI_API_KEY from .env
+load_dotenv()
+
+# Initialize the Gemini client
+client = genai.Client()
+
+# Send a message to Gemini
+response = client.models.generate_content(
+    model="gemini-3.5-flash-lite",
+    contents="Explain what an AI agent is in simple terms.",
 )
 
-
-# Send a message to Claude
-response = client.messages.create(
-    model=os.environ["ANTHROPIC_MODEL"],
-    max_tokens=150,
-    messages=[
-        {
-            "role": "user",
-            "content": "Explain what an AI agent is in simple terms."
-        }
-    ]
-)
-
-# Print Claude's response
-print(response.content[0].text)
+print(response.text)
